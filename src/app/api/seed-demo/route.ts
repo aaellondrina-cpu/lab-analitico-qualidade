@@ -5,7 +5,6 @@ import { prisma } from "@/lib/prisma";
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
-const TOKEN = "limsqual-demo-seed-2026";
 const PRODUTO_CODIGO = "REF-0002";
 
 const CLIENTES = [
@@ -33,7 +32,11 @@ function diasAtras(n: number) { const d = new Date(); d.setDate(d.getDate() - n)
 
 export async function GET(req: Request) {
   const token = new URL(req.url).searchParams.get("token");
-  if (token !== TOKEN) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  const esperado = process.env.SEED_DEMO_TOKEN;
+  if (!esperado) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (!token || token.length !== esperado.length || !crypto.timingSafeEqual(Buffer.from(token), Buffer.from(esperado))) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
 
   const log: string[] = [];
 

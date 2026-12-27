@@ -4,8 +4,11 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
-  const adminEmail = process.env.SEED_ADMIN_EMAIL ?? "admin@limsqual.app";
-  const adminPassword = process.env.SEED_ADMIN_PASSWORD ?? "Admin@2026";
+  const adminEmail = process.env.SEED_ADMIN_EMAIL;
+  const adminPassword = process.env.SEED_ADMIN_PASSWORD;
+  if (!adminEmail || !adminPassword) {
+    throw new Error("Defina SEED_ADMIN_EMAIL e SEED_ADMIN_PASSWORD (sem valor padrao, de proposito).");
+  }
   const adminName = process.env.SEED_ADMIN_NAME ?? "Administrador";
 
   const passwordHash = await bcrypt.hash(adminPassword, 10);

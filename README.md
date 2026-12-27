@@ -21,9 +21,8 @@ npx vercel env pull .env
 npx prisma generate
 npx prisma db push
 
-# 3. Seed admin
+# 3. Seed admin (defina antes SEED_ADMIN_EMAIL e SEED_ADMIN_PASSWORD no seu .env; nao ha senha padrao)
 npm run db:seed
-# admin@limsqual.app / Admin@2026
 
 # 4. Dev server
 npm run dev
